@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Paket Lebaran 2026 - Versi Lengkap</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @media print { .no-print { display: none !important; } .print-only { display: block !important; } }
+        .print-only { display: none; }
+        .bg-lebaran { background-color: #064e3b; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen font-sans">
+
+<header class="bg-lebaran text-white p-6 shadow-lg no-print">
+    <div class="container mx-auto flex justify-between items-center">
+        <div>
+            <h1 class="text-2xl font-bold italic">🌙 Berkah Lebaran 2026</h1>
+            <p class="text-sm opacity-80">Sistem Angsuran Terkunci & Keamanan Akun</p>
+        </div>
+        <div id="nav-info" class="hidden">
+            <button onclick="location.reload()" class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded text-sm transition font-bold uppercase">Logout</button>
+        </div>
+    </div>
+</header>
+
+<main class="container mx-auto p-4 no-print">
+    <section id="auth-page" class="max-w-md mx-auto mt-10">
+        <div class="bg-white p-8 rounded-xl shadow-md border-t-4 border-emerald-600">
+            <h2 id="auth-title" class="text-2xl font-bold text-center mb-6 text-emerald-900">Masuk Member</h2>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="text-xs font-bold text-gray-400">USERNAME</label>
+                    <input type="text" id="auth-username" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-gray-400">PASSWORD</label>
+                    <input type="password" id="auth-password" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none">
+                </div>
+                
+                <div id="login-actions" class="space-y-3">
+                    <button onclick="processLogin()" class="w-full bg-emerald-600 text-white py-3 rounded-lg font-bold hover:bg-emerald-700 transition">MASUK SEKARANG</button>
+                    <p class="text-center text-sm">Belum punya akun? <a href="#" onclick="toggleAuth(true)" class="text-emerald-600 font-bold underline">Daftar di sini</a></p>
+                </div>
+
+                <div id="regis-actions" class="hidden space-y-3">
+                    <button onclick="processRegister()" class="w-full bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700 transition">DAFTAR AKUN BARU</button>
+                    <p class="text-center text-sm">Sudah punya akun? <a href="#" onclick="toggleAuth(false)" class="text-emerald-600 font-bold underline">Login di sini</a></p>
+                </div>
+            </div>
+            <p class="mt-6 text-center text-[10px] text-gray-400 font-mono italic">Akses Admin: user 'admin' pass 'admin'</p>
+        </div>
+    </section>
+
+    <section id="user-page" class="hidden space-y-6">
+        <div id="user-selection" class="hidden">
+            <div class="bg-white p-6 rounded-xl shadow-sm border-l-8 border-yellow-500 mb-6">
+                <h2 class="text-xl font-bold">Selamat Datang, <span class="user-display-name text-emerald-700"></span></h2>
+                <p class="text-gray-600">Silahkan pilih paket belanjaan Anda. Pilihan ini akan <b>terkunci</b> setelah disimpan.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="md:col-span-2 bg-white rounded-xl shadow-sm overflow-hidden">
+                    <table class="w-full text-left">
+                        <thead class="bg-gray-50 border-b">
+                            <tr><th class="p-4">Pilih</th><th class="p-4">Barang</th><th class="p-4">Harga/Mgg</th></tr>
+                        </thead>
+                        <tbody id="product-grid"></tbody>
+                    </table>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm h-fit">
+                    <h3 class="font-bold border-b pb-2 mb-4">Ringkasan Pesanan</h3>
+                    <div id="selected-list" class="text-sm text-gray-500 mb-4 italic">Belum ada barang dipilih...</div>
+                    <p class="text-2xl font-bold text-emerald-700 border-t pt-2">Rp <span id="total-val">0</span> <span class="text-xs text-gray-400">/minggu</span></p>
+                    <button onclick="saveAndLock()" class="w-full mt-6 bg-emerald-600 text-white py-3 rounded-lg font-bold hover:bg-emerald-700 transition">KUNCI & SIMPAN</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="user-status" class="hidden space-y-4">
+            <div class="bg-emerald-800 text-white p-6 rounded-xl shadow-md">
+                <h2 class="text-xl font-bold italic uppercase"><span class="user-display-name"></span></h2>
+                <p class="opacity-80">Paket Anda Terkunci. Silahkan setor cicilan ke Admin.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-emerald-100">
+                    <h3 class="font-bold text-gray-400 uppercase text-[10px] tracking-widest mb-3">Isi Paket Anda:</h3>
+                    <div id="status-items" class="mt-2 font-medium text-emerald-900 leading-relaxed"></div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-emerald-100">
+                    <h3 class="font-bold text-gray-400 uppercase text-[10px] tracking-widest mb-3">Riwayat Setoran Mingguan:</h3>
+                    <div id="status-payment-grid" class="flex flex-wrap gap-2 mt-2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="admin-page" class="hidden space-y-6">
+        <div class="grid md:grid-cols-3 gap-4">
+            <div class="bg-emerald-700 text-white p-6 rounded-xl shadow-md">
+                <p class="text-xs uppercase opacity-80 font-bold">Total Saldo Terkumpul</p>
+                <h2 class="text-3xl font-bold">Rp <span id="total-revenue">0</span></h2>
+            </div>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm border overflow-hidden">
+            <table class="w-full text-sm">
+                <thead class="bg-gray-100 font-bold">
+                    <tr>
+                        <th class="p-4 text-left">Member</th>
+                        <th class="p-4 text-left">Paket/Mgg</th>
+                        <th class="p-4 text-left">Saldo Masuk</th>
+                        <th class="p-4 text-left">Centang Bayar</th>
+                        <th class="p-4 text-center">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-list"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script>
+    // DATA BARANG SESUAI GAMBAR
+    const itemsData = [
+        {id: 1, nama: "Beras (1 Sak)", harga: 9500},
+        {id: 2, nama: "Daging (2 Kg)", harga: 7500},
+        {id: 3, nama: "Ayam Potong (2 Kg)", harga: 2000},
+        {id: 8, nama: "Minyak (5 Liter)", harga: 3000},
+        {id: 9, nama: "Gula (5 Kg)", harga: 3000},
+        {id: 10, nama: "Telur (2 Papan)", harga: 3000},
+        {id: 21, nama: "Indomie (1 Kotak)", harga: 3000},
+        {id: 26, nama: "Minuman Soda (1 Botol)", harga: 500}
+    ];
+
+    let sessionUser = "";
+
+    // 1. FUNGSI AUTH (REGISTRASI & LOGIN)
+    function toggleAuth(isRegis) {
+        document.getElementById('auth-title').innerText = isRegis ? "Registrasi Member Baru" : "Masuk Member";
+        document.getElementById('login-actions').classList.toggle('hidden', isRegis);
+        document.getElementById('regis-actions').classList.toggle('hidden', !isRegis);
+    }
+
+    function processRegister() {
+        const u = document.getElementById('auth-username').value.trim();
+        const p = document.getElementById('auth-password').value.trim();
+        if(!u || !p) return alert("Isi Nama dan Password!");
+
+        let users = JSON.parse(localStorage.getItem('user_accounts') || '[]');
+        if(users.find(user => user.username === u)) return alert("Username sudah digunakan!");
+
+        users.push({username: u, password: p});
+        localStorage.setItem('user_accounts', JSON.stringify(users));
+        alert("Pendaftaran Berhasil! Silahkan Login.");
+        toggleAuth(false);
+    }
+
+    function processLogin() {
+        const u = document.getElementById('auth-username').value.trim();
+        const p = document.getElementById('auth-password').value.trim();
+
+        // Cek Admin
+        if(u === 'admin' && p === 'admin') {
+            sessionUser = "admin";
+            return showDashboard('admin');
+        }
+
+        // Cek User
+        const users = JSON.parse(localStorage.getItem('user_accounts') || '[]');
+        const validUser = users.find(user => user.username === u && user.password === p);
+
+        if(validUser) {
+            sessionUser = u;
+            showDashboard('user');
+        } else {
+            alert("Username atau Password salah!");
+        }
+    }
+
+    function showDashboard(role) {
+        document.getElementById('auth-page').classList.add('hidden');
+        document.getElementById('nav-info').classList.remove('hidden');
+        
+        if(role === 'admin') {
+            document.getElementById('admin-page').classList.remove('hidden');
+            renderAdmin();
+        } else {
+            document.getElementById('user-page').classList.remove('hidden');
+            document.querySelectorAll('.user-display-name').forEach(el => el.innerText = sessionUser);
+            checkOrderState();
+        }
+    }
+
+    // 2. LOGIKA ORDER (USER)
+    function checkOrderState() {
+        const db = JSON.parse(localStorage.getItem('orders_lbr') || '[]');
+        const myOrder = db.find(o => o.user.toLowerCase() === sessionUser.toLowerCase());
+
+        if(myOrder) {
+            document.getElementById('user-selection').classList.add('hidden');
+            document.getElementById('user-status').classList.remove('hidden');
+            renderUserStatus(myOrder);
+        } else {
+            document.getElementById('user-selection').classList.remove('hidden');
+            document.getElementById('user-status').classList.add('hidden');
+            renderSelectionTable();
+        }
+    }
+
+    function renderSelectionTable() {
+        const grid = document.getElementById('product-grid');
+        grid.innerHTML = itemsData.map(item => `
+            <tr class="border-b">
+                <td class="p-4"><input type="checkbox" class="cb-item w-5 h-5 cursor-pointer" data-id="${item.id}" onchange="updateLiveTotal()"></td>
+                <td class="p-4 font-medium text-gray-700">${item.nama}</td>
+                <td class="p-4 text-emerald-700 font-bold italic">Rp ${item.harga.toLocaleString()}</td>
+            </tr>`).join('');
+    }
+
+    function updateLiveTotal() {
+        let total = 0; let selected = [];
+        document.querySelectorAll('.cb-item:checked').forEach(cb => {
+            const item = itemsData.find(i => i.id == cb.dataset.id);
+            total += item.harga;
+            selected.push(item.nama);
+        });
+        document.getElementById('total-val').innerText = total.toLocaleString();
+        document.getElementById('selected-list').innerText = selected.join(', ') || 'Belum ada barang dipilih...';
+    }
+
+    function saveAndLock() {
+        let total = 0; let selected = [];
+        document.querySelectorAll('.cb-item:checked').forEach(cb => {
+            const item = itemsData.find(i => i.id == cb.dataset.id);
+            total += item.harga; selected.push(item.nama);
+        });
+
+        if(total === 0) return alert("Silahkan pilih barang terlebih dahulu!");
+        
+        if(confirm("Apakah Anda yakin? Pilihan paket tidak dapat diubah setelah disimpan.")) {
+            const db = JSON.parse(localStorage.getItem('orders_lbr') || '[]');
+            db.push({user: sessionUser, items: selected, total: total, payments: []});
+            localStorage.setItem('orders_lbr', JSON.stringify(db));
+            checkOrderState();
+        }
+    }
+
+    function renderUserStatus(order) {
+        document.getElementById('status-items').innerHTML = order.items.map(i => `• ${i}`).join('<br>');
+        let html = "";
+        for(let i=1; i<=12; i++) {
+            const lunas = order.payments?.includes(i);
+            html += `<div class="w-12 h-14 flex flex-col items-center justify-center rounded-lg border shadow-sm ${lunas ? 'bg-emerald-600 text-white' : 'bg-gray-50 text-gray-300'}">
+                <span class="text-[8px] font-bold">MGG ${i}</span>
+                <span class="text-[10px]">${lunas ? '✔' : '-'}</span>
+            </div>`;
+        }
+        document.getElementById('status-payment-grid').innerHTML = html;
+    }
+
+    // 3. LOGIKA ADMIN
+    function renderAdmin() {
+        const db = JSON.parse(localStorage.getItem('orders_lbr') || '[]');
+        const list = document.getElementById('admin-list');
+        let income = 0;
+
+        list.innerHTML = db.map((order, idx) => {
+            const sumPaid = (order.payments?.length || 0) * order.total;
+            income += sumPaid;
+            return `
+            <tr class="border-b bg-white hover:bg-gray-50 transition">
+                <td class="p-4 font-bold text-emerald-900">${order.user}</td>
+                <td class="p-4 text-xs">Rp ${order.total.toLocaleString()}/mgg<br><span class="text-gray-400 italic">${order.items.join(', ')}</span></td>
+                <td class="p-4 font-bold text-emerald-600 italic">Rp ${sumPaid.toLocaleString()}</td>
+                <td class="p-4">
+                    <div class="flex gap-1 flex-wrap max-w-[200px]">
+                        ${[1,2,3,4,5,6,7,8,9,10,11,12].map(m => `
+                            <input type="checkbox" onchange="togglePayment(${idx}, ${m})" ${order.payments?.includes(m) ? 'checked' : ''} class="w-4 h-4 accent-emerald-600">
+                        `).join('')}
+                    </div>
+                </td>
+                <td class="p-4 text-center"><button onclick="deleteMember(${idx})" class="bg-red-50 p-2 rounded-full text-red-500 hover:bg-red-500 hover:text-white transition">🗑</button></td>
+            </tr>`;
+        }).join('');
+        document.getElementById('total-revenue').innerText = income.toLocaleString();
+    }
+
+    function togglePayment(idx, m) {
+        let db = JSON.parse(localStorage.getItem('orders_lbr') || '[]');
+        if(!db[idx].payments) db[idx].payments = [];
+        const pIdx = db[idx].payments.indexOf(m);
+        if(pIdx > -1) db[idx].payments.splice(pIdx, 1);
+        else db[idx].payments.push(m);
+        localStorage.setItem('orders_lbr', JSON.stringify(db));
+        renderAdmin();
+    }
+
+    function deleteMember(idx) {
+        if(confirm("Hapus seluruh data anggota ini?")) {
+            let db = JSON.parse(localStorage.getItem('orders_lbr') || '[]');
+            db.splice(idx, 1);
+            localStorage.setItem('orders_lbr', JSON.stringify(db));
+            renderAdmin();
+        }
+    }
+</script>
+</body>
+</html>
